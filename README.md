@@ -52,3 +52,4 @@ pnpm dev
 ## Documentation
 
 See [`docs/`](./docs) for architecture, API design, database schema, and feature specs.
+"# restaurant-pos-system" 
