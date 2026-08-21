@@ -1,0 +1,45 @@
+{
+  "name": "@restaurant-pos/client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "vitest run",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.9.1",
+    "@restaurant-pos/constants": "workspace:*",
+    "@restaurant-pos/types": "workspace:*",
+    "@restaurant-pos/ui": "workspace:*",
+    "@restaurant-pos/utils": "workspace:*",
+    "@restaurant-pos/validation": "workspace:*",
+    "@tanstack/react-query": "^5.62.8",
+    "axios": "^1.7.9",
+    "lucide-react": "^1.28.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^7.1.1",
+    "react-to-print": "^3.3.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@restaurant-pos/eslint-config": "workspace:*",
+    "@restaurant-pos/typescript-config": "workspace:*",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.17.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}

@@ -1,0 +1,11 @@
+:root {
+  --color-primary: #0f766e;
+  --color-primary-foreground: #ffffff;
+  --color-background: #fafafa;
+  --color-foreground: #171717;
+  --color-muted: #737373;
+  --color-border: #e5e5e5;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --radius: 0.5rem;
+}
