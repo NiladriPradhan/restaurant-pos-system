@@ -21,12 +21,9 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      const token = localStorage.getItem('pos_access_token');
-      // Only clear non-demo tokens on 401 response from backend
-      if (token && !token.startsWith('demo_token_')) {
-        localStorage.removeItem('pos_access_token');
-        localStorage.removeItem('pos_user');
-      }
+      localStorage.removeItem('pos_access_token');
+      localStorage.removeItem('pos_user');
+      localStorage.removeItem('pos_demo_email');
     }
     return Promise.reject(error);
   }

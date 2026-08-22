@@ -211,20 +211,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
     } catch (err: any) {
-      // If API fails due to network/server issue, check demo login fallback
-      const lowerEmail = email.toLowerCase();
-      if (DEMO_PROFILES[lowerEmail]) {
-        const demoToken = `demo_token_${DEMO_PROFILES[lowerEmail].role}`;
-        const demoUser = DEMO_PROFILES[lowerEmail];
-
-        localStorage.setItem('pos_access_token', demoToken);
-        localStorage.setItem('pos_demo_email', lowerEmail);
-        localStorage.setItem('pos_user', JSON.stringify(demoUser));
-
-        setToken(demoToken);
-        setUser(demoUser);
-        return;
-      }
       throw new Error(err.response?.data?.message || 'Invalid email or password.');
     } finally {
       setIsLoading(false);
