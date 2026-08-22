@@ -38,10 +38,7 @@ export const env = {
   BCRYPT_SALT_ROUNDS: Number(process.env.BCRYPT_SALT_ROUNDS ?? 10),
   LOG_LEVEL: process.env.LOG_LEVEL ?? 'info',
   CORS_ORIGIN: required('CORS_ORIGIN', 'http://localhost:5173'),
-  COOKIE_SECRET: required(
-    'COOKIE_SECRET',
-    'dev_cookie_secret_key_change_in_production',
-  ),
+  COOKIE_SECRET: required('COOKIE_SECRET', 'dev_cookie_secret_key_change_in_production'),
   RATE_LIMIT_WINDOW_MS: Number(process.env.RATE_LIMIT_WINDOW_MS ?? 900000),
   RATE_LIMIT_MAX: Number(process.env.RATE_LIMIT_MAX ?? 100),
   UPLOAD_PATH: process.env.UPLOAD_PATH ?? 'uploads',

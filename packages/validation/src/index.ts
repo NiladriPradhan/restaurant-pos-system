@@ -26,8 +26,16 @@ export { processPaymentSchema, refundPaymentSchema } from './payment.js';
 export type { ProcessPaymentInput, RefundPaymentInput, SplitBreakdownInput } from './payment.js';
 export { createUserSchema, updateUserSchema, updateUserStatusSchema } from './user.js';
 export type { CreateUserInput, UpdateUserInput, UpdateUserStatusInput } from './user.js';
-export { createCategorySchema, updateCategorySchema, updateCategoryStatusSchema } from './category.js';
-export type { CreateCategoryInput, UpdateCategoryInput, UpdateCategoryStatusInput } from './category.js';
+export {
+  createCategorySchema,
+  updateCategorySchema,
+  updateCategoryStatusSchema,
+} from './category.js';
+export type {
+  CreateCategoryInput,
+  UpdateCategoryInput,
+  UpdateCategoryStatusInput,
+} from './category.js';
 export {
   createMenuItemSchema,
   updateMenuItemSchema,
@@ -81,4 +89,3 @@ export {
   inventorySettingsSchema,
 } from './settings.js';
 export type { UpdateSettingsInput } from './settings.js';
-

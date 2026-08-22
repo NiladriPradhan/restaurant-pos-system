@@ -2,6 +2,8 @@
   "extends": "@restaurant-pos/typescript-config/react.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "paths": {
       "@/*": ["./src/*"]
     },
