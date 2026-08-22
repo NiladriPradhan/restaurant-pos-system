@@ -10,11 +10,11 @@ import type {
   CreateOrderInput,
   UpdateOrderStatusInput,
 } from '@restaurant-pos/validation';
-import { Settings } from '@/models/settings.model.js';
-import { MenuItem } from '@/models/menu-item.model.js';
-import { IOrderItem, Order } from '@/models/order.model.js';
-import { Customer } from '@/models/customer.model.js';
-import { Notification } from '@/models/notification.model.js';
+import { Settings } from '../models/settings.model.js';
+import { MenuItem } from '../models/menu-item.model.js';
+import { IOrderItem, Order } from '../models/order.model.js';
+import { Customer } from '../models/customer.model.js';
+import { Notification } from '../models/notification.model.js';
 
 // ─── Calculate Cart ───────────────────────────────────────────────────────────
 
