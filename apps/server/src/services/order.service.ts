@@ -25,7 +25,7 @@ export async function calculateCart(input: CalculateCartInput) {
     ? (settings?.tax?.rate ?? settings?.taxPercentage ?? 5)
     : 0;
 
-  const itemIds = input.items.map((i) => i.menuItem);
+  const itemIds = input.items.map((i: any) => i.menuItem);
   const menuItems = await MenuItem.find({
     _id: { $in: itemIds },
     isDeleted: false,

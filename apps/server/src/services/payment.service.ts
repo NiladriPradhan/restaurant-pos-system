@@ -36,7 +36,7 @@ export async function processPayment(cashierId: string, input: ProcessPaymentInp
     }
     changeReturned = Number((amountReceived - grandTotal).toFixed(2));
   } else if (input.paymentMethod === 'split') {
-    const totalSplit = (input.splitBreakdown || []).reduce((acc, item) => acc + item.amount, 0);
+    const totalSplit = (input.splitBreakdown || []).reduce((acc: number, item: any) => acc + item.amount, 0);
     if (Math.abs(totalSplit - grandTotal) > 0.01) {
       throw AppError.badRequest(
         `Split payment total (₹${totalSplit}) does not match order grand total (₹${grandTotal}).`,

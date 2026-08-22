@@ -302,7 +302,7 @@ export async function createPurchase(input: CreatePurchaseInput, userId: string)
   let enrichedItems: any[] = [];
   if (input.items && input.items.length > 0) {
     enrichedItems = await Promise.all(
-      input.items.map(async (item) => {
+      input.items.map(async (item: any) => {
         const inv = await InventoryItem.findOne({ _id: item.inventoryItem, isDeleted: false });
         if (!inv) throw AppError.notFound(`Inventory item ${item.inventoryItem} not found.`);
         const totalCost =
@@ -605,7 +605,7 @@ export async function createRecipe(input: CreateRecipeInput, userId?: string) {
 
   // Validate all inventory items exist
   const enrichedIngredients = await Promise.all(
-    input.ingredients.map(async (ing) => {
+    input.ingredients.map(async (ing: any) => {
       const inv = await InventoryItem.findOne({ _id: ing.inventoryItem, isDeleted: false });
       if (!inv) throw AppError.notFound(`Inventory item ${ing.inventoryItem} not found.`);
       return {
@@ -634,7 +634,7 @@ export async function updateRecipe(id: string, input: UpdateRecipeInput, userId?
 
   if (input.ingredients) {
     const enrichedIngredients = await Promise.all(
-      input.ingredients.map(async (ing) => {
+      input.ingredients.map(async (ing: any) => {
         const inv = await InventoryItem.findOne({ _id: ing.inventoryItem, isDeleted: false });
         if (!inv) throw AppError.notFound(`Inventory item ${ing.inventoryItem} not found.`);
         return {

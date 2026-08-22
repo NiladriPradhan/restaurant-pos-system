@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "pnpm --filter \"@restaurant-pos/types\" --filter \"@restaurant-pos/constants\" --filter \"@restaurant-pos/utils\" --filter \"@restaurant-pos/validation\" build && tsc",
     "start": "node dist/server.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
