@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import { env } from './config/env.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { notFoundHandler } from './middlewares/not-found.js';
-import { healthRouter } from './routes/health.routes.js';
+import { healthRouter } from './routes/health.routes.js'; //added later for deploy
 import { apiRouter } from './routes/index.js';
 
 export function createApp() {
