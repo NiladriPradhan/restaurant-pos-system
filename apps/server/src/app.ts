@@ -9,6 +9,29 @@ import { notFoundHandler } from './middlewares/not-found.js';
 import { healthRouter } from './routes/health.routes.js'; //added later for deploy
 import { apiRouter } from './routes/index.js';
 
+export function isOriginAllowed(origin: string, allowedOrigins: string[]): boolean {
+  if (allowedOrigins.includes('*')) return true;
+
+  for (const allowed of allowedOrigins) {
+    if (allowed === origin) return true;
+
+    if (allowed.includes('*')) {
+      const regexPattern = '^' + allowed.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$';
+      if (new RegExp(regexPattern).test(origin)) {
+        return true;
+      }
+    }
+
+    if (allowed.includes('.vercel.app')) {
+      if (/^https:\/\/[a-zA-Z0-9-]+(-[a-zA-Z0-9]+)*\.vercel\.app$/.test(origin)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 export function createApp() {
   const app = express();
 
@@ -18,8 +41,8 @@ export function createApp() {
     cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
-        if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
-          return callback(null, origin);
+        if (isOriginAllowed(origin, allowedOrigins)) {
+          return callback(null, true);
         }
         return callback(null, false);
       },
