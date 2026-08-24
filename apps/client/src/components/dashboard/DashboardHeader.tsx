@@ -82,9 +82,9 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
       </div>
 
       {/* Date Filters & Controls */}
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5 max-w-full">
         {/* Period Selector Pills */}
-        <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-inner">
+        <div className="inline-flex max-w-full overflow-x-auto scrollbar-none whitespace-nowrap bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-inner">
           <button
             type="button"
             onClick={() => onPeriodChange('today')}

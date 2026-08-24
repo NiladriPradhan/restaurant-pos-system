@@ -71,12 +71,13 @@ export const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
-          <div className="bg-emerald-600 text-white p-6 text-center relative">
+      <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden max-h-[90vh] overflow-y-auto">
+          <div className="bg-emerald-600 text-white p-5 sm:p-6 text-center relative">
             <button
               type="button"
               onClick={onClose}
+              aria-label="Close modal"
               className="absolute right-4 top-4 text-emerald-200 hover:text-white p-1 rounded-lg"
             >
               <X className="w-5 h-5" />

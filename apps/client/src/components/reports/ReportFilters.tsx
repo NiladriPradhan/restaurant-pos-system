@@ -70,7 +70,7 @@ export const ReportFilters: React.FC<ReportFiltersProps> = ({
       {/* Top Bar: Date Filter Pills & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Preset Period Buttons */}
-        <div className="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 text-xs">
+        <div className="inline-flex max-w-full overflow-x-auto scrollbar-none whitespace-nowrap bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1 text-xs">
           {(['today', 'yesterday', '7days', '30days', 'thisMonth', 'lastMonth'] as ReportPeriod[]).map((p) => {
             const labels: Record<string, string> = {
               today: 'Today',

@@ -76,13 +76,14 @@ export const CartList: React.FC<CartListProps> = ({
                 </div>
 
                 {/* Quantity Controls */}
-                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-0.5 shadow-2xs">
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1 shadow-2xs">
                   <button
                     onClick={() => onUpdateQuantity(id, quantity - 1)}
-                    className="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs transition-colors"
+                    aria-label="Decrease quantity"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs transition-colors"
                     title="Decrease Quantity"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-3.5 h-3.5" />
                   </button>
 
                   <input
@@ -101,10 +102,11 @@ export const CartList: React.FC<CartListProps> = ({
 
                   <button
                     onClick={() => onUpdateQuantity(id, quantity + 1)}
-                    className="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs transition-colors"
+                    aria-label="Increase quantity"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs transition-colors"
                     title="Increase Quantity"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -115,10 +117,11 @@ export const CartList: React.FC<CartListProps> = ({
                   </span>
                   <button
                     onClick={() => onRemoveItem(id)}
-                    className="text-slate-400 hover:text-red-600 p-1 rounded-md transition-colors"
+                    aria-label="Remove item"
+                    className="text-slate-400 hover:text-red-600 p-1.5 min-h-[32px] min-w-[32px] flex items-center justify-center rounded-md transition-colors"
                     title="Remove Item"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>

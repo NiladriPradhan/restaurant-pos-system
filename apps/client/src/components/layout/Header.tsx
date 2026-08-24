@@ -52,12 +52,13 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 px-4 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+    <header className="h-16 bg-white border-b border-gray-200 px-3 sm:px-4 flex items-center justify-between sticky top-0 z-30 shadow-xs">
       {/* Left side: Sidebar Toggle & Restaurant Branding */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <button
           onClick={toggleSidebar}
-          className="p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+          aria-label="Toggle navigation menu"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
           title="Toggle Navigation"
         >
           <Menu className="w-5 h-5" />
@@ -67,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
             POS
           </div>
-          <span className="font-bold text-gray-800 text-lg tracking-tight hidden sm:inline">
+          <span className="font-bold text-gray-800 text-base sm:text-lg tracking-tight hidden sm:inline">
             {restaurantName}
           </span>
         </div>
@@ -80,13 +81,14 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Right side: Notifications, Profile, & Logout */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3">
         <button
-          className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg relative transition-colors"
+          aria-label="View notifications"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg relative transition-colors"
           title="Notifications"
         >
           <Bell className="w-5 h-5" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+          <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
         </button>
 
         {/* User Info Badge */}
@@ -103,7 +105,8 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Logout Action */}
         <button
           onClick={handleLogout}
-          className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-1"
+          aria-label="Logout of system"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-0.5"
           title="Logout"
         >
           <LogOut className="w-5 h-5" />

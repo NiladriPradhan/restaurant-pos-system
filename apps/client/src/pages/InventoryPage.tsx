@@ -54,7 +54,7 @@ export const InventoryPage: React.FC = () => {
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Inventory & Stock</h1>
         <p className="text-sm text-slate-500 mt-1">Manage ingredients, suppliers, purchases, and recipes.</p>
         
-        <div className="mt-6 flex flex-wrap gap-2 border-b border-slate-100 pb-0">
+        <div className="mt-6 flex overflow-x-auto gap-2 border-b border-slate-100 pb-0 scrollbar-none whitespace-nowrap">
           {tabs.map((tab) => (
             <button
               key={tab.id}

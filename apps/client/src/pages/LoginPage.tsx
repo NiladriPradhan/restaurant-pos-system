@@ -103,7 +103,7 @@ export const LoginPage: React.FC = () => {
           <span style={styles.demoDot} />
           Quick Demo Login
         </p>
-        <div style={styles.demoGrid}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
           {DEMO_CREDENTIALS.map((cred) => {
             const isActive = activeDemo === cred.role;
             return (

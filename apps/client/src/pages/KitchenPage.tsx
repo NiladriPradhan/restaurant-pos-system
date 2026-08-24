@@ -245,9 +245,9 @@ export const KitchenPage: React.FC = () => {
       </div>
 
       {/* ─── 3 Column KDS Board ────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* ─── COLUMN 1: NEW / ACCEPTED ────────────────────────────────────────── */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[500px]">
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[450px]">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]"></div>
@@ -282,7 +282,7 @@ export const KitchenPage: React.FC = () => {
         </div>
 
         {/* ─── COLUMN 2: PREPARING ────────────────────────────────────────────── */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[500px]">
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[450px]">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></div>
@@ -317,7 +317,7 @@ export const KitchenPage: React.FC = () => {
         </div>
 
         {/* ─── COLUMN 3: READY ────────────────────────────────────────────────── */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[500px]">
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col min-h-[450px] md:col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></div>
@@ -468,9 +468,10 @@ const KdsTicketCard: React.FC<KdsTicketCardProps> = ({
             type="button"
             disabled={isUpdating}
             onClick={() => onUpdateStatus(order._id, 'ACCEPTED')}
-            className="w-full py-2 px-3 text-xs font-bold text-cyan-950 bg-cyan-400 hover:bg-cyan-300 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-md disabled:opacity-50"
+            aria-label={`Accept order ${order.orderNumber}`}
+            className="w-full min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-bold text-cyan-950 bg-cyan-400 hover:bg-cyan-300 active:bg-cyan-500 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
           >
-            {isUpdating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ArrowRight className="w-3.5 h-3.5" />}
+            {isUpdating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
             ACCEPT ORDER
           </button>
         )}
@@ -480,9 +481,10 @@ const KdsTicketCard: React.FC<KdsTicketCardProps> = ({
             type="button"
             disabled={isUpdating}
             onClick={() => onUpdateStatus(order._id, 'PREPARING')}
-            className="w-full py-2 px-3 text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-md disabled:opacity-50"
+            aria-label={`Start preparation for order ${order.orderNumber}`}
+            className="w-full min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
           >
-            {isUpdating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Flame className="w-3.5 h-3.5" />}
+            {isUpdating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Flame className="w-4 h-4" />}
             START PREPARATION
           </button>
         )}
@@ -492,9 +494,10 @@ const KdsTicketCard: React.FC<KdsTicketCardProps> = ({
             type="button"
             disabled={isUpdating}
             onClick={() => onUpdateStatus(order._id, 'READY')}
-            className="w-full py-2 px-3 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-md disabled:opacity-50"
+            aria-label={`Mark order ${order.orderNumber} as ready`}
+            className="w-full min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
           >
-            {isUpdating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+            {isUpdating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
             MARK READY
           </button>
         )}
@@ -504,9 +507,10 @@ const KdsTicketCard: React.FC<KdsTicketCardProps> = ({
             type="button"
             disabled={isUpdating}
             onClick={() => onMarkServed && onMarkServed(order._id)}
-            className="w-full py-2 px-3 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-md disabled:opacity-50"
+            aria-label={`Mark order ${order.orderNumber} as served`}
+            className="w-full min-h-[44px] py-2.5 px-3 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
           >
-            {isUpdating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+            {isUpdating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
             MARK SERVED
           </button>
         )}

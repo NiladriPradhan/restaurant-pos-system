@@ -17,6 +17,8 @@ import { useAuth } from '../../contexts/AuthContext';
 
 interface SidebarProps {
   collapsed?: boolean;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }
 
 interface NavItem {
@@ -26,7 +28,11 @@ interface NavItem {
   allowedRoles?: string[];
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
+export const Sidebar: React.FC<SidebarProps> = ({
+  collapsed = false,
+  mobileOpen = false,
+  onCloseMobile,
+}) => {
   const { user } = useAuth();
   const currentRole = (user?.role || 'admin').toLowerCase();
 
@@ -104,38 +110,51 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false }) => {
     (item) => !item.allowedRoles || item.allowedRoles.includes(currentRole)
   );
 
-  const sidebarWidth = collapsed ? 'w-20' : 'w-64';
+  const desktopWidth = collapsed ? 'md:w-20' : 'md:w-64';
 
   return (
-    <aside
-      className={`bg-slate-900 text-slate-300 min-h-[calc(100vh-4rem)] ${sidebarWidth} transition-all duration-300 flex flex-col border-r border-slate-800 shrink-0`}
-    >
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {navItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.path === APP_ROUTES.DASHBOARD}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-blue-600 text-white font-semibold shadow-xs'
-                  : 'hover:bg-slate-800 text-slate-400 hover:text-slate-200'
-              } ${collapsed ? 'justify-center px-2' : ''}`
-            }
-          >
-            <span className="shrink-0">{item.icon}</span>
-            {!collapsed && <span className="truncate">{item.label}</span>}
-          </NavLink>
-        ))}
-      </nav>
+    <>
+      {/* Mobile Backdrop Overlay */}
+      {mobileOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-35 md:hidden"
+        />
+      )}
 
-      {/* Footer Branding inside sidebar */}
-      {!collapsed && (
-        <div className="p-4 border-t border-slate-800 text-center text-xs text-slate-500">
+      <aside
+        className={`bg-slate-900 text-slate-300 min-h-[calc(100vh-4rem)] flex flex-col border-r border-slate-800 shrink-0 transition-all duration-300 z-40 ${desktopWidth} ${
+          mobileOpen
+            ? 'fixed inset-y-0 left-0 w-64 shadow-2xl translate-x-0'
+            : 'fixed inset-y-0 left-0 w-64 -translate-x-full md:translate-x-0 md:static'
+        }`}
+      >
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === APP_ROUTES.DASHBOARD}
+              onClick={() => onCloseMobile?.()}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-blue-600 text-white font-semibold shadow-xs'
+                    : 'hover:bg-slate-800 text-slate-400 hover:text-slate-200'
+                } ${collapsed ? 'md:justify-center md:px-2' : ''}`
+              }
+            >
+              <span className="shrink-0">{item.icon}</span>
+              <span className={`truncate ${collapsed ? 'md:hidden' : ''}`}>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Footer Branding inside sidebar */}
+        <div className={`p-4 border-t border-slate-800 text-center text-xs text-slate-500 ${collapsed ? 'md:hidden' : ''}`}>
           Restaurant POS v1.0
         </div>
-      )}
-    </aside>
+      </aside>
+    </>
   );
 };
